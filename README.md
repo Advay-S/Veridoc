@@ -1,3 +1,6 @@
+
+📊Veridoc🚀
+
 Standard transformer-based Large Language Models (LLMs) struggle with dense financial documents due to limited context windows and the "lost in the middle" phenomenon, which causes them to miss critical data in long texts.
 
 To address these limitations—and the privacy concerns associated with cloud-based AI—there is a growing need for a locally-deployable, privacy-preserving pipeline. Such a system must be capable of accurate retrieval and multi-hop reasoning over lengthy, complex filings (like SEC 10-Ks) to provide the precise insights required by financial professionals.
@@ -27,7 +30,7 @@ Risk Factors: Disclosure of significant risks facing the company, including indu
 Corporate Governance: Information about the company's corporate governance structure, including its board composition, executive compensation, and governance policies.Overall, this filing provides a comprehensive overview of Pfizer Inc.'s financial performance, risk profile, and corporate governance practices for the fiscal year ended December 31, 2022.
 
 
-
+**Methodolody and whats done so far**
 Veridoc is built as a modular service-oriented pipeline consisting of five distinct stages, each implemented as an independent Python class. This design enables each component to be swapped, benchmarked, and optimised independently.
 **Document Parsing**
 The DocumentParser class ingests a PDF file and extracts structured elements using the Unstructured.io library with the hi_res and fast parsing strategies. The parser applies by_title chunking, which groups text elements under their nearest section heading, producing semantically coherent chunks rather than fixed-size token windows. Tables are extracted as HTML strings to preserve their two-dimensional structure, which would be destroyed by plain-text serialisation. Headers and footers are filtered out as noise. The Pfizer 2022 10-K filing produced 7,604 chunks under this strategy.
